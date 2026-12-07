@@ -260,6 +260,7 @@ p.verses{margin:0;font-size:var(--fs);line-height:1.98;letter-spacing:-.003em;co
 }
 .lstat{margin:9px 0 0;min-height:1.3em;font-size:11.5px;color:var(--ink-3);line-height:1.6}
 .lskip{margin-top:12px;width:100%;padding:7px;border:0;background:none;color:var(--ink-3);font-size:12px;text-decoration:underline;cursor:pointer}
+.lforget{margin-top:10px;width:100%;padding:7px;border:0;background:none;color:#B4A29C;font-size:11.5px;text-decoration:underline;cursor:pointer}
 
 .foot{margin:auto 0 8px;padding-top:34px;text-align:center;font-size:10.5px;color:#BAA9A3;line-height:1.9}
 .foot .heart{color:#D7A9A9}
@@ -346,6 +347,7 @@ p.verses{margin:0;font-size:var(--fs);line-height:1.98;letter-spacing:-.003em;co
     </div>
     <p class="lstat" id="loginStatus"></p>
     <button class="lskip" id="skipBtn">이름 없이 보기 (이 기기에만 저장)</button>
+    <button class="lforget" id="forgetName" hidden>이 기기에서 이름 지우기</button>
   </div>
 </div>
 
@@ -799,6 +801,7 @@ function openLogin(){
   nameFilterEl.value = '';
   $('loginClose').hidden = !curName;
   $('skipBtn').hidden = !!curName;
+  $('forgetName').hidden = !curName;
   loginStatus('');
   renderNameList();
   loadNames(true);
@@ -913,6 +916,15 @@ $('skipBtn').addEventListener('click', function(){
   closeLogin();
   renderUserBar();
   toast('이 기기에만 저장할게요');
+});
+$('forgetName').addEventListener('click', function(){
+  try { localStorage.removeItem(LS_NAME); } catch(e){}
+  curName = '';
+  closeLogin();
+  renderUserBar();
+  saveLocal();
+  refreshView();
+  toast('이 기기에서 이름을 지웠어요');
 });
 
 /* ══════════════════ 읽기표 시트 ══════════════════ */
