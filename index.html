@@ -856,9 +856,10 @@ function useName(name, opts){
   closeLogin();
 
   var seed = new Set(localSet(name));
+  var fromLegacy = false;
   if (!seed.size && !migrated){
     var legacy = readLocal(LS_READ);   /* 새 앱으로 오기 전 이 기기에 있던 기록 */
-    if (legacy.size) seed = legacy;
+    if (legacy.size){ seed = legacy; fromLegacy = true; }
   }
   readSet = seed;
   refreshView();
@@ -871,9 +872,12 @@ function useName(name, opts){
       refreshView();
       setStatus('구글 시트에서 불러왔어요', 'ok');
       markMigrated();
-    } else if (readSet.size){
+    } else if (fromLegacy && readSet.size){
       markMigrated();
       scheduleSave(0);
+    } else if (readSet.size){
+      markMigrated();
+      setStatus('이 기기에 저장된 기록이에요', 'ok');
     } else {
       markMigrated();
       setStatus('새 기록이에요 · 체크하면 시트에 저장돼요', 'ok');
@@ -1035,7 +1039,7 @@ $('fsDown').addEventListener('click', function(){
         refreshView();
         setStatus('구글 시트에서 불러왔어요', 'ok');
       } else if (readSet.size){
-        scheduleSave(0);
+        setStatus('이 기기에 저장된 기록이에요', 'ok');
       } else {
         setStatus('새 기록이에요 · 체크하면 시트에 저장돼요', 'ok');
       }
