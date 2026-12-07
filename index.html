@@ -165,8 +165,8 @@ p.verses{margin:0;font-size:var(--fs);line-height:1.98;letter-spacing:-.003em;co
   color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(178,110,121,.32);
 }
 .tabbar .fsbtns{display:flex;gap:6px;flex:0 0 auto}
-.tabbar .fsbtns button{flex:0 0 auto;width:44px;font-size:13px;font-weight:700;color:var(--rose-deep)}
-.tabbar button.cpbtn{flex:0 0 auto;width:50px;font-size:12px;font-weight:700;color:var(--rose-deep);padding:0}
+.tabbar .fsbtns button{flex:0 0 auto;width:42px;font-size:13px;font-weight:700;color:var(--rose-deep)}
+.tabbar button.cpbtn{flex:0 0 auto;width:48px;font-size:12px;font-weight:700;color:var(--rose-deep);padding:0}
 .tabbar button.cpbtn.on{background:var(--blush);border-color:#E5C0BA;color:#8E4A56;box-shadow:inset 0 0 0 1px #E5C0BA}
 
 /* ── toast ── */
@@ -801,8 +801,7 @@ function openLogin(){
   $('skipBtn').hidden = !!curName;
   loginStatus('');
   renderNameList();
-  loadNames();
-  setTimeout(function(){ if (!curName) newNameEl.focus(); }, 320);
+  loadNames(true);
 }
 function closeLogin(){
   loginEl.classList.remove('open');
@@ -813,7 +812,7 @@ function loadNames(force){
   if (namesLoading) return;
   if (namesCache && !force) return;
   namesLoading = true;
-  loginStatus('시트에서 이름 목록을 불러오는 중…');
+  if (!namesCache) loginStatus('시트에서 이름 목록을 불러오는 중…');
   sheetList().then(function(records){
     namesLoading = false;
     namesCache = records;
